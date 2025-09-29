@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calculator</title>
+
+        <style>
+            button
+            {
+                margin: 10px;
+                width: 100px;
+                height: 70px;
+                font-size: 30px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div style="width: 500px; height: 600px; border: 1px solid #8f8484; padding: 20px; margin: 20px auto; background-color: #000000;border: 2px solid rgb(41, 231, 24);">
+            <header>
+                <input type="text" id="screen" name="username" style="width: 400px; height: 50px; text-align: center; margin: 20px auto; display: block; color: #ce4b00;background-color: rgb(89, 175, 164); font-size: 20px; font-weight: bold;" readonly />
+                <hr>
+            </header>
+
+            <div>
+                <br><br><br>
+                <button onclick="sayHello(this)">1</button>
+                <button onclick="sayHello(this)">2</button>
+                <button onclick="sayHello(this)">3</button>
+                <button onclick="sayHello(this)">del</button>
+                <button onclick="sayHello(this)">4</button>
+                <button onclick="sayHello(this)">5</button>
+                <button onclick="sayHello(this)">6</button>
+                <button onclick="sayHello(this)">+</button>
+                <button onclick="sayHello(this)">7</button>
+                <button onclick="sayHello(this)">8</button>
+                <button onclick="sayHello(this)">9</button>
+                <button onclick="sayHello(this)">-</button>
+                <button onclick="sayHello(this)">0</button>
+                <button onclick="sayHello(this)">*</button>
+                <button onclick="sayHello(this)">/</button>
+                <button onclick="sayHello(this)">=</button>
+            </div>
+        </div>
+        <script>
+            let Proccess = "";
+            let Operator = "";
+            let numOne = "";
+            let numTwo = "";
+            function sayHello(btn)
+            {
+                let input = document.getElementById("screen");
+                
+                if(btn.innerText === "+")
+                {
+                    Operator = "+";
+                    numOne = Proccess;
+                    Proccess = "";
+                    input.value = Proccess;
+                }
+                else if(btn.innerText === "-")
+                {
+                    Operator = "-";
+                    numOne = Proccess;
+                    Proccess = "";
+                  input.value = Proccess;
+                }
+                else if(btn.innerText === "*")
+                {
+                    Operator = "*";
+                    numOne = Proccess;
+                    Proccess = "";
+                    input.value = Proccess;
+                }
+                else if(btn.innerText === "/")
+                {
+                    Operator = "/";
+                    numOne = Proccess;
+                    Proccess = "";
+                    input.value = Proccess;
+                }
+                else if(btn.innerText === "=")
+                {
+                    numTwo = Proccess;
+                    if(Operator === "+")
+                    {
+                        Proccess = parseFloat(numOne) + parseFloat(numTwo);
+                        input.value = Proccess;
+                    }
+                    else if(Operator === "-")
+                    {
+                        Proccess = parseFloat(numOne) - parseFloat(numTwo);
+                        input.value = Proccess;
+                    }
+                    else if(Operator === "*")
+                    {
+                        Proccess = parseFloat(numOne) * parseFloat(numTwo);
+                        input.value = Proccess;
+                    }
+                    else if(Operator === "/")
+                    {
+                        Proccess = parseFloat(numOne) / parseFloat(numTwo);
+                        input.value = Proccess;
+                    }
+                    Operator = "";
+                }
+                else if(btn.innerText === "del")
+                {
+                    Proccess = input.value;
+                    Proccess = Proccess.slice(0, -1);
+                    input.value = Proccess;
+                }
+                else
+                {
+                    Proccess = Proccess + btn.innerText;
+                    input.value = Proccess;
+                }
+            }
+        </script>
+        
+    </body>
+</html>
